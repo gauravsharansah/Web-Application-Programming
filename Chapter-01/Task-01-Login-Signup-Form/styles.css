@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f4f7;
+  color: #222222;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #666666;
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+}
+
+input:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+a {
+  color: #2563eb;
+}
+
+/* Password field with show/hide eye (no JavaScript) */
+.password-field {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.password-field input.secret {
+  margin-bottom: 0;
+  padding-right: 46px;
+}
+
+.toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.eye .slash {
+  display: none;
+}
+
+.toggle:checked ~ .eye .slash {
+  display: block;
+}
+
+.toggle:focus-visible ~ .eye {
+  outline: 2px solid #2563eb;
+  border-radius: 4px;
+}
+
+/* Validation colors (only after the user has typed something) */
+input:not(:placeholder-shown):invalid {
+  border-color: #dc2626;
+}
+
+input:not(:placeholder-shown):valid {
+  border-color: #16a34a;
+}
+
+/* Very small screens (300px phones) */
+@media (max-width: 360px) {
+  body {
+    padding: 8px;
+  }
+
+  .card {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1024px) {
+  .card {
+    max-width: 440px;
+    padding: 40px 36px;
+  }
+}
+
+/* Hide the browser's built-in reveal/clear buttons (Edge) so only the custom eye shows */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}

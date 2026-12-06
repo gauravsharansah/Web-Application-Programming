@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Login</h1>
+    <p class="subtitle">Welcome back. Please log in to continue.</p>
+
+    <form onsubmit="this.reset(); return false;">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email"
+             pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
+             title="Enter a valid email address, for example you@example.com" required>
+
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input type="checkbox" id="show-password" class="toggle">
+        <input type="password" id="password" class="secret" placeholder="Enter your password" autocomplete="current-password"
+               pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
+               title="At least 8 characters with 1 small letter, 1 capital letter, 1 number and 1 special character (no spaces)" required>
+        <label for="show-password" class="eye" title="Show or hide password">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#444444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21"></line>
+          </svg>
+        </label>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
+  </main>
+  <script>
+    // Eye icon: switch the password boxes between hidden and visible
+    var form = document.querySelector("form");
+    var boxes = document.querySelectorAll(".toggle");
+
+    function syncEyes() {
+      boxes.forEach(function (box) {
+        box.nextElementSibling.type = box.checked ? "text" : "password";
+      });
+    }
+
+    boxes.forEach(function (box) {
+      box.addEventListener("change", syncEyes);
+    });
+    form.addEventListener("reset", function () {
+      setTimeout(syncEyes, 0);
+    });
+  </script>
+</body>
+</html>
